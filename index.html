@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shreya Saxena | Cybersecurity Analyst — OSINT & Offensive Security</title>
+<meta name="description" content="Portfolio of Shreya Saxena — Cybersecurity Analyst specializing in penetration testing, OSINT, threat research, and attack surface assessment. CEH certified." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060d18;
+  --bg-2:#0b1626;
+  --card:#0e1e33;
+  --card-hover:#122540;
+  --navy:#1b3a5c;
+  --accent:#38bdf8;
+  --accent-2:#22d3ee;
+  --green:#34d399;
+  --text:#e2e8f0;
+  --muted:#8ba3bf;
+  --border:rgba(56,189,248,.15);
+  --glow:0 0 40px rgba(56,189,248,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::selection{background:var(--accent);color:#04121f}
+#network-canvas{position:fixed;inset:0;z-index:0;opacity:.5}
+.container{max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.mono{font-family:'JetBrains Mono',monospace}
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(14px);
+  background:rgba(6,13,24,.75);
+  border-bottom:1px solid var(--border);
+  transition:.3s;
+}
+.nav-inner{max-width:1140px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--accent);text-decoration:none}
+.logo span{color:var(--muted)}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;transition:.25s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{
+  border:1px solid var(--accent);color:var(--accent)!important;
+  padding:7px 18px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.8rem!important;
+}
+.nav-cta:hover{background:var(--accent);color:#04121f!important;box-shadow:var(--glow)}
+.hamburger{display:none;background:none;border:none;color:var(--accent);font-size:1.5rem;cursor:pointer}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--bg-2);border-bottom:1px solid var(--border);z-index:99;padding:20px 24px;flex-direction:column;gap:16px}
+.mobile-menu a{color:var(--text);text-decoration:none;font-weight:500;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.mobile-menu.open{display:flex}
+/* ===== HERO ===== */
+header{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;width:100%}
+.badge{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border);border-radius:100px;
+  padding:6px 18px;font-size:.8rem;color:var(--green);
+  font-family:'JetBrains Mono',monospace;margin-bottom:26px;background:rgba(52,211,153,.05);
+}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+h1{font-size:clamp(2.6rem,6vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+h1 .grad{
+  background:linear-gradient(120deg,#38bdf8 0%,#22d3ee 40%,#34d399 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.typing-line{
+  font-family:'JetBrains Mono',monospace;color:var(--accent-2);
+  font-size:clamp(.95rem,2vw,1.15rem);margin:18px 0 22px;min-height:1.6em;
+}
+.cursor{display:inline-block;width:10px;background:var(--accent-2);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-summary{color:var(--muted);font-size:1.02rem;max-width:520px;margin-bottom:32px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:8px;
+  font-weight:600;font-size:.92rem;text-decoration:none;transition:.25s;cursor:pointer;border:none;
+}
+.btn-primary{background:var(--accent);color:#04121f}
+.btn-primary:hover{box-shadow:var(--glow);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--border);color:var(--text);background:transparent}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:36px}
+.stat b{font-size:1.5rem;color:#fff;display:block;font-family:'JetBrains Mono',monospace}
+.stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+/* terminal card */
+.terminal{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:12px;
+  box-shadow:0 30px 60px rgba(0,0,0,.5), var(--glow);overflow:hidden;
+}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#0d1b2e;border-bottom:1px solid var(--border)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.r{background:#f87171}.dot.y{background:#fbbf24}.dot.g{background:#34d399}
+.term-title{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted)}
+.term-body{padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:2}
+.t-cmd{color:var(--green)}
+.t-flag{color:var(--accent)}
+.t-out{color:#a5c4e2}
+.t-dim{color:#5b7799}
+/* ===== SECTIONS ===== */
+section{padding:96px 0;position:relative}
+.section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px}
+.section-num{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.9rem}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;letter-spacing:-.01em}
+.section-head .line{flex:1;height:1px;background:var(--border);align-self:center}
+/* about */
+.about-grid{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+.avatar-ring{
+  width:170px;height:170px;border-radius:50%;
+  background:conic-gradient(from 180deg,var(--accent),var(--green),var(--navy),var(--accent));
+  padding:4px;display:flex;align-items:center;justify-content:center;
+}
+.avatar{
+  width:100%;height:100%;border-radius:50%;background:var(--bg-2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:3rem;font-weight:700;color:var(--accent);
+}
+.about-text p{color:#b8c9de;margin-bottom:16px}
+.about-text strong{color:#fff}
+.ceh-badge{
+  display:inline-flex;align-items:center;gap:10px;background:rgba(56,189,248,.08);
+  border:1px solid var(--border);border-radius:10px;padding:12px 18px;font-size:.88rem;
+}
+.ceh-badge b{color:var(--accent);font-family:'JetBrains Mono',monospace}
+/* skills */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.skill-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.skill-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:.3s;
+}
+.skill-card:hover{transform:translateY(-6px);background:var(--card-hover);box-shadow:var(--glow)}
+.skill-card:hover::before{opacity:1}
+.skill-card h3{font-size:.95rem;font-family:'JetBrains Mono',monospace;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.tag{
+  display:inline-block;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.2);
+  color:#a5cdea;border-radius:6px;padding:4px 12px;font-size:.78rem;margin:0 6px 8px 0;transition:.2s;
+}
+.tag:hover{border-color:var(--accent);color:var(--accent)}
+/* experience timeline */
+.timeline{border-left:2px solid var(--border);padding-left:36px;position:relative}
+.timeline-item{position:relative;margin-bottom:8px}
+.timeline-item::before{
+  content:'';position:absolute;left:-43px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--accent);
+}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px}
+.exp-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:4px}
+.exp-top h3{font-size:1.15rem;color:#fff}
+.exp-top h3 span{color:var(--accent)}
+.exp-date{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--green);white-space:nowrap}
+.exp-company{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.exp-list{list-style:none}
+.exp-list li{padding:7px 0 7px 26px;position:relative;color:#b8c9de;font-size:.93rem}
+.exp-list li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+/* projects */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px}
+.project-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;
+  display:flex;flex-direction:column;transition:.3s;
+}
+.project-card:hover{transform:translateY(-6px);box-shadow:var(--glow);border-color:rgba(56,189,248,.35)}
+.proj-icon{font-size:1.6rem;margin-bottom:12px}
+.project-card h3{font-size:1.08rem;color:#fff;margin-bottom:4px}
+.proj-stack{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent-2);margin-bottom:14px}
+.project-card p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.project-card ul{list-style:none;margin-bottom:16px}
+.project-card li{font-size:.85rem;color:#b8c9de;padding:4px 0 4px 20px;position:relative}
+.project-card li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+.proj-link{
+  margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent);
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+}
+.proj-link:hover{text-decoration:underline}
+.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.featured-badge{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#04121f;background:var(--green);
+  border-radius:4px;padding:3px 10px;display:inline-block;margin-bottom:12px;font-weight:700;letter-spacing:.05em;
+}
+/* certs & education split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px}
+.panel h3{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.9rem;margin-bottom:18px;letter-spacing:.05em}
+.cert-item{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.cert-item:last-child{border-bottom:none}
+.cert-item .ico{font-size:1.3rem}
+.cert-item b{color:#fff;font-size:.92rem;display:block}
+.cert-item span{color:var(--muted);font-size:.82rem}
+/* achievements banner */
+.achievement{
+  display:flex;align-items:center;gap:22px;
+  background:linear-gradient(120deg,rgba(52,211,153,.1),rgba(56,189,248,.08));
+  border:1px solid rgba(52,211,153,.3);border-radius:14px;padding:26px 30px;margin-top:22px;
+}
+.achievement .big{font-size:2.4rem}
+.achievement b{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.1em}
+.achievement p{color:#d7e6f5;font-size:.95rem}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.contact-item{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);text-decoration:none;color:var(--text);transition:.2s}
+.contact-item:hover{color:var(--accent);transform:translateX(8px)}
+.contact-item .ico{
+  width:44px;height:44px;border-radius:10px;background:rgba(56,189,248,.08);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.contact-item small{color:var(--muted);display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+form{display:flex;flex-direction:column;gap:14px}
+input,textarea{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:8px;
+  padding:13px 16px;color:var(--text);font-family:'Inter',sans-serif;font-size:.92rem;outline:none;transition:.25s;resize:vertical;
+}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .hero-grid,.about-grid,.split,.contact-grid,.featured{grid-template-columns:1fr}
+  .avatar-ring{width:130px;height:130px}
+  .hero-stats{gap:22px;flex-wrap:wrap}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<canvas id="network-canvas"></canvas>
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#home"><span>~/</span>shreya-saxena<span>_</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact" class="nav-cta">let's talk</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+  <a href="#projects">Projects</a><a href="#contact">Contact</a>
+</div>
+<!-- HERO -->
+<header id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge"><span class="pulse-dot"></span> CEH Certified</div>
+      <h1>Shreya
+<span class="grad">Saxena</span></h1>
+      <div class="typing-line">&gt; <span id="typed"></span><span class="cursor"> </span></div>
+      <p class="hero-summary">Cybersecurity Analyst specializing in cyber investigations, OSINT-driven threat research, and offensive security — helping organizations find, understand, and fix their attack surface.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>CEH</b><span>Certified</span></div>
+        <div class="stat"><b>3+</b><span>Security Projects</span></div>
+        <div class="stat"><b>8.49</b><span>CGPA / 10</span></div>
+      </div>
+    </div>
+    <div class="terminal reveal visible" aria-hidden="true">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">shreya@portfolio: ~</span>
+      </div>
+      <div class="term-body">
+        <div><span class="t-cmd">$ whoami</span></div>
+        <div class="t-out">Cybersecurity Analyst — Cyber Investigations &amp; Red Team</div>
+        <div><span class="t-cmd">$ cat <span class="t-flag">profile.txt</span></span></div>
+        <div class="t-out">role     : Associate Cyber Intelligence &amp; Red Team Analyst</div>
+        <div class="t-out">company  : ARES Sentinel Pvt. Ltd., Pune</div>
+        <div class="t-out">focus    : OSINT · Offensive Security · Threat Intel</div>
+        <div class="t-out">frameworks: OWASP Top 10 · MITRE ATT&amp;CK · NIST CSF</div>
+        <div><span class="t-cmd">$ ./detect.sh <span class="t-flag">--wazuh --mitre</span></span></div>
+        <div class="t-out"><span style="color:var(--green)">✔</span> mini-SOC deployed · 4 custom detections mapped</div>
+        <div class="t-dim">// building safer systems, one finding at a time_</div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal"><span class="section-num">01 //</span><h2>About Me</h2><div class="line"></div></div>
+    <div class="about-grid">
+      <div class="avatar-ring reveal"><div class="avatar">SS</div></div>
+      <div class="about-text reveal">
+        <p>I'm a cybersecurity analyst with hands-on experience in <strong>penetration testing, security investigations, OSINT-driven threat research, and attack surface assessment</strong>. I thrive at the intersection of offensive thinking and defensive rigor — from reconnaissance and web application testing to incident analysis and threat detection.</p>
+        <p>I designed and deployed a <strong>Wazuh-based mini-SOC</strong> for security monitoring and incident investigation, mapping detections to <strong>MITRE ATT&amp;CK</strong>. My focus is identifying security risks, analyzing threats, and delivering actionable remediation recommendations.</p>
+        <div class="ceh-badge">🛡️ <span><b>Certified Ethical Hacker (CEH)</b> — EC-Council · TryHackMe labs · Deloitte Cyber Security Job Simulation · Tata Cybersecurity Simulation (Forage)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-head reveal"><span class="section-num">02 //</span><h2>Technical Arsenal</h2><div class="line"></div></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>⚔️ Offensive Security</h3>
+        <span class="tag">Penetration Testing</span><span class="tag">Vulnerability Assessment</span><span class="tag">Web App Security</span><span class="tag">OWASP Top 10</span><span class="tag">Reconnaissance</span><span class="tag">Attack Surface Mapping</span>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🔍 Reconnaissance &amp; OSINT</h3>
+        <span class="tag">OSINT</span><span class="tag">Digital Footprinting</span><span class="tag">Shodan</span><span class="tag">Google Dorking</span>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🧰 Security Tools</h3>
+        <span class="tag">Burp Suite</span><span class="tag">Nmap</span><span class="tag">Nessus</span><span class="tag">Wireshark</span><span class="tag">Hydra</span><span class="tag">Wazuh SIEM</span>
+      </div>
+      <div class="skill-card reveal">
+        <h3>🚨 Security Operations</h3>
+        <span class="tag">Incident Analysis</span><span class="tag">Log Analysis</span><span class="tag">Threat Intelligence</span><span class="tag">MITRE ATT&amp;CK</span>
+      </div>
+      <div class="skill-card reveal">
+        <h3>💻 Programming &amp; Platforms</h3>
+        <span class="tag">Kali Linux</span><span class="tag">Power BI</span>
+      </div>
+      <div class="skill-card reveal">
+        <h3>📐 Frameworks &amp; Standards</h3>
+        <span class="tag">OWASP Top 10</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">NIST CSF</span><span class="tag">DPDP Act 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-head reveal"><span class="section-num">03 //</span><h2>Experience</h2><div class="line"></div></div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="exp-card">
+          <div class="exp-top">
+            <h3>Associate Cyber Intelligence &amp; <span>Red Team Analyst</span></h3>
+            <span class="exp-date">Oct 2025 — Present</span>
+          </div>
+          <div class="exp-company">ARES Sentinel Pvt. Ltd. · Pune, India</div>
+          <ul class="exp-list">
+            <li>Conducting cyber investigations and OSINT-based threat research across client environments.</li>
+            <li>Performing reconnaissance and attack surface mapping using Nmap, Amass, Subfinder, Shodan, and Google Dorking.</li>
+            <li>Supporting vulnerability assessments and web application penetration testing by validating security findings.</li>
+            <li>Analyzing identified security issues and preparing technical reports covering risk, impact, and remediation recommendations.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="achievement reveal">
+      <div class="big">🏆</div>
+      <div><b>RESPONSIBLE DISCLOSURE</b><p>Responsibly disclosed a security vulnerability found in a production environment — proving real-world impact, not just theory.</p></div>
+    </div>
+  </div>
+</section>
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-head reveal"><span class="section-num">04 //</span><h2>Featured Projects</h2><div class="line"></div></div>
+    <div class="projects-grid">
+      <div class="project-card featured reveal">
+        <div>
+          <span class="featured-badge">★ FLAGSHIP PROJECT</span>
+          <div class="proj-icon">🛡️</div>
+          <h3>SOC Detection Engineering &amp; Automated Incident Response Platform</h3>
+          <div class="proj-stack">Wazuh · Python · Sysmon · REST API · MITRE ATT&amp;CK</div>
+          <p>A fully operational mini-SOC that collects endpoint telemetry, detects intrusions, and auto-enriches alerts with threat intelligence.</p>
+          <ul>
+            <li>Built a mini-SOC on Wazuh SIEM collecting Linux &amp; Windows endpoint telemetry with custom detections for network scanning, SSH brute force, suspicious PowerShell execution &amp; privileged account activity — all mapped to MITRE ATT&amp;CK.</li>
+            <li>Wrote Python automation consuming Wazuh alerts via REST API, enriching IOCs with threat intelligence and assigning severity/confidence to drive response workflows.</li>
+          </ul>
+        </div>
+        <a class="proj-link" href="https://github.com/shreyasaxena725-oss" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <div class="project-card reveal">
+        <div class="proj-icon">🚶‍♀️</div>
+        <h3>SafeWalk Pune — Privacy-Preserving Civic Safety Platform</h3>
+        <div class="proj-stack">React · TypeScript · Firebase · DPDP Act 2023</div>
+        <p>Live at <a href="https://ares.today" target="_blank" rel="noopener" style="color:var(--accent-2)">ares.today</a>. A security-first incident-reporting platform handling sensitive citizen data in line with the DPDP Act 2023.</p>
+        <ul>
+          <li>Exact GPS and reporter contacts kept in a restricted private store; public records use an allowlist with cryptographically fuzzed coordinates (200–500 m).</li>
+          <li>PII scrubbing, rate limiting, geofence validation, random report IDs, and role-based access with Firebase Auth over HTTPS/TLS.</li>
+        </ul>
+        <a class="proj-link" href="https://ares.today" target="_blank" rel="noopener">Visit Live Site →</a>
+      </div>
+      <div class="project-card reveal">
+        <div class="proj-icon">🔐</div>
+        <h3>SSH Brute-Force Attack Simulation</h3>
+        <div class="proj-stack">Kali Linux · Hydra · Power BI · Log Analysis</div>
+        <p>Hands-on adversary simulation to understand how SSH brute-force attacks appear in authentication logs — and how to spot them.</p>
+        <ul>
+          <li>Simulated SSH brute-force attacks in a controlled lab environment.</li>
+          <li>Analyzed authentication logs for attack patterns and visualized trends in interactive Power BI dashboards.</li>
+        </ul>
+        <a class="proj-link" href="https://github.com/shreyasaxena725-oss" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CERTIFICATIONS & EDUCATION -->
+<section id="credentials">
+  <div class="container">
+    <div class="section-head reveal"><span class="section-num">05 //</span><h2>Credentials &amp; Education</h2><div class="line"></div></div>
+    <div class="split">
+      <div class="panel reveal">
+        <h3>📜 CERTIFICATIONS &amp; LEARNING</h3>
+        <div class="cert-item"><div class="ico">🛡️</div><div><b>Certified Ethical Hacker (CEH)</b><span>EC-Council · Credentialed in offensive security fundamentals</span></div></div>
+        <div class="cert-item"><div class="ico">🧪</div><div><b>TryHackMe — Hands-On Labs</b><span>Offensive &amp; defensive security paths, practical CTF-style challenges</span></div></div>
+        <div class="cert-item"><div class="ico">🏢</div><div><b>Deloitte Cyber Security Job Simulation</b><span>Forage · Real-world consulting scenarios</span></div></div>
+        <div class="cert-item"><div class="ico">tata</div><div><b>Tata Cybersecurity Analyst Simulation</b><span>Forage · IAM &amp; security operations job simulation</span></div></div>
+      </div>
+      <div class="panel reveal">
+        <h3>🎓 EDUCATION</h3>
+        <div class="cert-item"><div class="ico">🎓</div><div><b>B.Tech, Computer Science Engineering</b><span>SAGE University, Indore · 2022 — 2026</span></div></div>
+        <div class="cert-item"><div class="ico">📊</div><div><b>CGPA: 8.49 / 10</b><span>Strong academic foundation in CS fundamentals, networks &amp; systems</span></div></div>
+        <div class="cert-item"><div class="ico">📍</div><div><b>Pune, India</b><span>Open to relocation &amp; remote opportunities</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal"><span class="section-num">06 //</span><h2>Let's Connect</h2><div class="line"></div></div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <p style="color:var(--muted);margin-bottom:24px">Open to cybersecurity analyst, red team, threat intelligence, and SOC roles. Whether you have an opportunity, a question, or just want to talk security — my inbox is open.</p>
+        <a class="contact-item" href="mailto:shreyasaxena725@gmail.com"><div class="ico">✉️</div><div><small>Email</small>shreyasaxena725@gmail.com</div></a>
+        <a class="contact-item" href="tel:+916269581360"><div class="ico">📞</div><div><small>Phone</small>+91 62695 81360</div></a>
+        <a class="contact-item" href="https://www.linkedin.com/in/shreya-saxena-0a6037239" target="_blank" rel="noopener"><div class="ico">💼</div><div><small>LinkedIn</small>linkedin.com/in/shreya-saxena-0a6037239</div></a>
+        <a class="contact-item" href="https://github.com/shreyasaxena725-oss" target="_blank" rel="noopener"><div class="ico">💻</div><div><small>GitHub</small>github.com/shreyasaxena725-oss</div></a>
+        <div class="contact-item" style="cursor:default"><div class="ico">📍</div><div><small>Location</small>Pune, India</div></div>
+      </div>
+      <form class="reveal" id="contactForm">
+        <input type="text" id="name" placeholder="Your name" required aria-label="Name" />
+        <input type="email" id="email" placeholder="you@example.com" required aria-label="Email" />
+        <input type="text" id="subject" placeholder="Subject (e.g. Opportunity at XYZ)" />
+        <textarea id="message" rows="5" placeholder="Your message..." required aria-label="Message"></textarea>
+        <button type="submit" class="btn btn-primary" style="justify-content:center">Send Message 📨</button>
+        <p id="formNote" class="mono" style="font-size:.75rem;color:var(--green);display:none"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+/* ===== Animated network background ===== */
+const canvas = document.getElementById('network-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; initParticles(); }
+function initParticles(){
+  const count = Math.min(70, Math.floor(W * H / 22000));
+  particles = Array.from({length: count}, () => ({
+    x: Math.random()*W, y: Math.random()*H,
+    vx: (Math.random()-.5)*.4, vy: (Math.random()-.5)*.4,
+    r: Math.random()*2+1
+  }));
+}
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if(p.x < 0 || p.x > W) p.vx *= -1;
+    if(p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(56,189,248,.6)'; ctx.fill();
+  });
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx = particles[i].x-particles[j].x, dy = particles[i].y-particles[j].y;
+      const d = Math.hypot(dx,dy);
+      if(d < 130){
+        ctx.strokeStyle = `rgba(56,189,248,${.14*(1-d/130)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(tick);
+}
+addEventListener('resize', resize); resize(); tick();
+/* ===== Typing effect ===== */
+const phrases = [
+  'Cybersecurity Analyst',
+  'OSINT & Threat Researcher',
+  'Offensive Security Enthusiast',
+  'Detection Engineer · mini-SOC Builder',
+  'CEH Certified · MITRE ATT&CK Aligned'
+];
+const typedEl = document.getElementById('typed');
+let pi = 0, ci = 0, deleting = false;
+function type(){
+  const current = phrases[pi];
+  typedEl.textContent = current.substring(0, ci);
+  if(!deleting && ci < current.length){ ci++; setTimeout(type, 45); }
+  else if(!deleting){ deleting = true; setTimeout(type, 1800); }
+  else if(ci > 0){ ci--; setTimeout(type, 22); }
+  else { deleting = false; pi = (pi+1) % phrases.length; setTimeout(type, 300); }
+}
+type();
+/* ===== Scroll reveal ===== */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/* ===== Mobile menu ===== */
+const burger = document.getElementById('hamburger');
+const menu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+/* ===== Contact form -> mailto ===== */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = document.getElementById('name').value.trim();
+  const em = document.getElementById('email').value.trim();
+  const s = document.getElementById('subject').value.trim() || 'Portfolio Contact';
+  const m = document.getElementById('message').value.trim();
+  window.location.href = `mailto:shreyasaxena725@gmail.com?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(`From: ${n} (${em})\n\n${m}`)}`;
+  const note = document.getElementById('formNote');
+  note.textContent = '✔ Opening your mail client...';
+  note.style.display = 'block';
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
